@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracking</title>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 220px;
+  background: #eee;
+  padding: 20px;
+}
+
+.logo {
+  margin-bottom: 30px;
+  color: #b86b35;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  text-decoration: none;
+  color: #000;
+}
+
+iconify-icon{
+  margin-right: 10px;
+  color: #b86b35;
+}
+.sidebar li:hover,
+.sidebar li.active {
+  background: #ddd;
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  /* padding: 20px; */
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px 20px;
+  flex-wrap: wrap;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-img {
+  width: 45px;
+  height: 45px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+/* ===== TRACK INPUT ===== */
+.track-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 30px;
+  display: flex;
+  gap: 10px;
+}
+
+.track-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.track-box button {
+  padding: 12px 20px;
+  border: none;
+  background: #b86b35;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== STATUS CARDS ===== */
+.status-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 0 30px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.card h4 {
+  color: #666;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  background: #fff;
+  margin-top: 20px;
+  margin: 20px 30px;
+  padding: 20px;
+  border-radius: 10px;
+}
+.timeline h3{
+  margin: 10px 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background: #b86b35;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+.timeline-content h5 {
+  margin-bottom: 5px;
+}
+
+.timeline-content p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .status-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 10px;
+  }
+
+  .status-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .track-box {
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">Tandem</h2>
+    <ul>
+      <li><a href="home.html"><iconify-icon icon="subway:four-box"></iconify-icon>Dashboard</a></li>
+      <li><a href="booking.html"><iconify-icon icon="f7:book-fill"></iconify-icon>Booking</a></li>
+      <li><a href="package.html"><iconify-icon icon="streamline-cyber:delivery-package-open"></iconify-icon>Packages</a></li>
+      <li class="active"><a href="tracking.html"><iconify-icon icon="tdesign:map-location-filled"></iconify-icon>Tracking</a></li>
+      <li><a href="applicant.html"><iconify-icon icon="mynaui:user-solid"></iconify-icon>Applicant</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <iconify-icon icon="mdi:hamburger-open" width="24" height="24"></iconify-icon>
+        <h3>Tracking</h3>
+      </div>
+
+      <div class="top-actions">
+        <div class="profile-img"></div>
+        <div>
+          <h4>Admin</h4>
+          <p style="font-size:12px;">Administrator</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- TRACK INPUT -->
+    <section class="track-box">
+      <input type="text" placeholder="Enter Tracking ID (e.g BK-101)">
+      <button>Track</button>
+    </section>
+
+    <!-- STATUS CARDS -->
+    <section class="status-cards">
+      <div class="card">
+        <h4>Status</h4>
+        <h2>In Transit</h2>
+      </div>
+
+      <div class="card">
+        <h4>Origin</h4>
+        <h2>Lagos</h2>
+      </div>
+
+      <div class="card">
+        <h4>Destination</h4>
+        <h2>Abuja</h2>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline">
+      <h3>Tracking History</h3>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h5>Package Received</h5>
+          <p>May 20 - Lagos Warehouse</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h5>In Transit</h5>
+          <p>May 21 - On the way to Abuja</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h5>Out for Delivery</h5>
+          <p>May 22 - Abuja</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>

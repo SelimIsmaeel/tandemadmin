@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages</title>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+<style>
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 220px;
+  background: #eee;
+  padding: 20px;
+}
+
+.logo {
+  margin-bottom: 30px;
+  color: #b86b35;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.sidebar li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  text-decoration: none;
+  color: #000;
+}
+iconify-icon{
+  margin-right: 10px;
+  color: #b86b35;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+  background: #ddd;
+}
+
+/* ===== MAIN ===== */
+.main {
+  flex: 1;
+  /* padding: 20px; */
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 15px 20px;
+  /* border-radius: 10px; */
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.topbar input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-img {
+  width: 45px;
+  height: 45px;
+  background: #ccc;
+  border-radius: 50%;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 20px 30px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.card-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-content iconify-icon {
+  font-size: 28px;
+  color: #b86b35;
+}
+
+/* ===== FORM ===== */
+.form-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 30px 30px;
+}
+.form-section h3{
+    padding: 5px 0;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+}
+.input-box label {
+    padding: 10px 0;
+}
+
+.input-box input,
+.input-box select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.btn {
+  margin-top: 15px;
+  padding: 12px;
+  background: #b86b35;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== TABLE ===== */
+.table-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 30px ;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 10px;
+}
+
+thead {
+  background: #f0f0f0;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.instock { background: green; }
+.outstock { background: red; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .sidebar ul {
+    display: flex;
+    gap: 10px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">Tandem</h2>
+    <ul>
+      <li><a href="home.html"><iconify-icon icon="subway:four-box"></iconify-icon>Dashboard</a></li>
+      <li><a href="booking.html"><iconify-icon icon="f7:book-fill"></iconify-icon>Booking</a></li>
+      <li class="active"><a href="package.html"><iconify-icon icon="streamline-cyber:delivery-package-open"></iconify-icon>Packages</a></li>
+      <li><a href="tracking.html"><iconify-icon icon="tdesign:map-location-filled"></iconify-icon>Tracking</a></li>
+      <li><a href="applicant.html"><iconify-icon icon="mynaui:user-solid"></iconify-icon>Applicant</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div style="display: flex; align-items: center; justify-content: center;">
+        <iconify-icon icon="mdi:hamburger-open" width="24" height="24"></iconify-icon>
+        <h3>Packages</h3>
+      </div>
+
+      <input type="text" placeholder="Search package...">
+
+      <div class="top-actions">
+        <div class="profile-img"></div>
+        <div>
+          <h4>Admin</h4>
+          <p style="font-size:12px;">Administrator</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- CARDS -->
+    <section class="cards">
+      <div class="card">
+        <div class="card-content">
+          <h4>Total Packages</h4>
+          <iconify-icon icon="material-symbols:package-2-outline"></iconify-icon>
+        </div>
+        <h2>278</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h4>In Stock</h4>
+          <iconify-icon icon="mdi:check-circle"></iconify-icon>
+        </div>
+        <h2>200</h2>
+      </div>
+
+      <div class="card">
+        <div class="card-content">
+          <h4>Out of Stock</h4>
+          <iconify-icon icon="mdi:close-circle"></iconify-icon>
+        </div>
+        <h2>78</h2>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-section">
+      <h3>Add Package</h3>
+
+      <form>
+        <div class="form-grid">
+
+          <div class="input-box">
+            <label>Package Name</label>
+            <input type="text">
+          </div>
+
+          <div class="input-box">
+            <label>Weight</label>
+            <input type="text">
+          </div>
+
+          <div class="input-box">
+            <label>Category</label>
+            <input type="text">
+          </div>
+
+          <div class="input-box">
+            <label>Status</label>
+            <select>
+              <option>In Stock</option>
+              <option>Out of Stock</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button class="btn">Add Package</button>
+      </form>
+    </section>
+
+    <!-- TABLE -->
+    <section class="table-section">
+      <h3>All Packages</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Weight</th>
+            <th>Category</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>PK-001</td>
+            <td>Electronics</td>
+            <td>5kg</td>
+            <td>Fragile</td>
+            <td><span class="status instock">In Stock</span></td>
+          </tr>
+
+          <tr>
+            <td>PK-002</td>
+            <td>Clothes</td>
+            <td>2kg</td>
+            <td>Standard</td>
+            <td><span class="status outstock">Out of Stock</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</div>
+
+</body>
+</html>
